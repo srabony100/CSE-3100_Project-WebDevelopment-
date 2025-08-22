@@ -1,0 +1,35 @@
+{% extends 'courses.html' %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between mt-4 mb-3">
+  <h2 class="mb-0">Your Score</h2>
+  <a class="btn btn-outline-secondary" href="{% url 'quiz_python' %}">Retake Quiz</a>
+</div>
+
+<div class="alert alert-info">
+  <strong>Score:</strong> {{ score }} / {{ total }}
+</div>
+
+{% for d in details %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">Q{{ forloop.counter }}. {{ d.question_text }}</h5>
+      <ol type="A" class="mb-2">
+        <li{% if d.user_answer == 1 %} class="fw-bold"{% endif %}>{{ d.options.0 }}</li>
+        <li{% if d.user_answer == 2 %} class="fw-bold"{% endif %}>{{ d.options.1 }}</li>
+        <li{% if d.user_answer == 3 %} class="fw-bold"{% endif %}>{{ d.options.2 }}</li>
+        <li{% if d.user_answer == 4 %} class="fw-bold"{% endif %}>{{ d.options.3 }}</li>
+      </ol>
+      {% if d.is_correct %}
+        <span class="badge bg-success">Correct</span>
+      {% else %}
+        <span class="badge bg-danger">Incorrect</span>
+        <div class="mt-2">
+          <small class="text-muted">Correct answer: Option {{ d.correct_option }}</small>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+
+{% endblock %}

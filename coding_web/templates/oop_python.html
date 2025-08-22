@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Object-Oriented Programming (OOP) in Python</h2>
+    <p>
+        Object-Oriented Programming helps us organize code by grouping data and functions together in classes. It makes code reusable, structured, and easier to manage.
+    </p>
+
+    <hr><br>
+
+    <h4>1. Class and Object</h4>
+    <p>
+        A <strong>class</strong> is a blueprint for creating objects. An <strong>object</strong> is an instance of a class.
+    </p>
+
+    <strong> Steps to create and use a class:</strong>
+    <ol>
+        <li>Define a class using the <code>class</code> keyword</li>
+        <li>Create functions inside it (called methods)</li>
+        <li>Create an object and access its methods</li>
+    </ol>
+
+    <pre><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        print("Hello,", self.name)
+
+s1 = Student("Asha")
+s1.greet()  # Output: Hello, Asha</code></pre>
+
+    <p><strong>Note:</strong> <code>__init__</code> is a special method that runs when an object is created.</p>
+
+    <hr><br>
+
+    <h4>2. Inheritance</h4>
+    <p>
+        Inheritance allows a class to use methods and properties of another class. It helps reduce code repetition.
+    </p>
+
+    <strong> Steps to use inheritance:</strong>
+    <ol>
+        <li>Create a base (parent) class</li>
+        <li>Create a derived (child) class and pass the parent class in parentheses</li>
+        <li>The child class can use parent class methods and add its own</li>
+    </ol>
+
+    <pre><code>class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+d = Dog()
+d.speak()  # From parent
+d.bark()   # From child</code></pre>
+
+    <p><strong>Tip:</strong> A child class can override methods from the parent class too.</p>
+
+    <hr><br>
+
+    <h4>3. Encapsulation</h4>
+    <p>
+        Encapsulation hides internal details and only shows what's necessary. It protects data from unwanted access.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>class Account:
+    def __init__(self, balance):
+        self.__balance = balance  # private variable
+
+    def get_balance(self):
+        return self.__balance
+
+acc = Account(1000)
+print(acc.get_balance())  # Correct way
+# print(acc.__balance)    # ❌ Error: Cannot access private variable</code></pre>
+
+    <p><strong>Note:</strong> Prefixing with <code>__</code> makes a variable private.</p>
+
+    <hr><br>
+
+    <h4>4. Polymorphism</h4>
+    <p>
+        Polymorphism means "many forms". The same method name can behave differently based on the object calling it.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>class Cat:
+    def sound(self):
+        print("Meow")
+
+class Dog:
+    def sound(self):
+        print("Bark")
+
+# Loop over different objects
+for animal in (Cat(), Dog()):
+    animal.sound()</code></pre>
+
+    <p><strong>Result:</strong> It will print "Meow" and then "Bark".</p>
+
+    <hr><br>
+
+    <h4>5. Summary</h4>
+    <ul>
+        <li><strong>Class:</strong> Blueprint for creating objects</li>
+        <li><strong>Object:</strong> Instance of a class</li>
+        <li><strong>Inheritance:</strong> Child class reuses parent class code</li>
+        <li><strong>Encapsulation:</strong> Hide sensitive data</li>
+        <li><strong>Polymorphism:</strong> One method, different behaviors</li>
+    </ul>
+
+    <p>OOP makes code more reusable, readable, and easier to manage in large programs. It's a must-have skill for Python developers!</p>
+</div>
+{% endblock %}

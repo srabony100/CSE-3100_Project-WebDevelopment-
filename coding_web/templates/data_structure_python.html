@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Data Structures</h2>
+    <p>
+        Data structures help us store and organize data properly in Python. Let’s learn about the most commonly used ones with simple steps and examples.
+    </p>
+
+    <hr><br>
+
+    <h4>1. List</h4>
+    <p>
+        A <strong>list</strong> is like a to-do list. It keeps the order of items, and you can add, remove or change them anytime.
+    </p>
+
+    <strong> Steps to use a List:</strong>
+    <ol>
+        <li>Create a list using square brackets: <code>[]</code></li>
+        <li>Store multiple items separated by commas</li>
+        <li>You can access items using index numbers (starting from 0)</li>
+    </ol>
+
+    <pre><code>  fruits = ["apple", "banana", "cherry"]  # Creating a list
+  print(fruits[0])                        # Accessing item at index 0 (prints apple)
+  fruits.append("orange")                # Adding a new item
+  fruits[1] = "grape"                    # Changing item at index 1
+  print(fruits)</code></pre>
+
+    <p><strong>Note:</strong> List index starts from 0. So <code>fruits[0]</code> is the first item.</p>
+
+    <hr><br>
+
+    <h4>2. Tuple</h4>
+    <p>
+        A <strong>tuple</strong> is like your birthday — once set, it cannot be changed. It is used to store items that should stay the same.
+    </p>
+
+    <strong> Steps to use a Tuple:</strong>
+    <ol>
+        <li>Create a tuple using round brackets: <code>()</code></li>
+        <li>You can access items using index numbers</li>
+        <li>You cannot change, add, or delete items</li>
+    </ol>
+
+    <pre><code>  person = ("John", 25)     # Creating a tuple
+  print(person[0])          # Accessing the first item (John)
+  # person[0] = "Mike"      # This will give an error – tuples cannot be changed</code></pre>
+
+    <p><strong>When to use:</strong> Use tuples when your data should not be changed by accident.</p>
+
+    <hr><br>
+
+    <h4>3. Set</h4>
+    <p>
+        A <strong>set</strong> is like a group of unique items. It does not allow duplicates, and the order is not fixed.
+    </p>
+
+    <strong> Steps to use a Set:</strong>
+    <ol>
+        <li>Create a set using curly braces: <code>{}</code></li>
+        <li>Add items using <code>add()</code></li>
+        <li>No duplicates are allowed</li>
+        <li>Items have no fixed order, so you cannot access them by index</li>
+    </ol>
+
+    <pre><code>  colors = {"red", "green", "blue"}  # Creating a set
+  colors.add("yellow")               # Adding an item
+  colors.add("red")                  # No effect – 'red' already exists
+  print(colors)</code></pre>
+
+    <p><strong>Note:</strong> You cannot do <code>colors[0]</code> – sets have no indexes.</p>
+
+    <hr><br>
+
+    <h4>4. Dictionary</h4>
+    <p>
+        A <strong>dictionary</strong> stores data as key-value pairs. It’s like a contact list: a name (key) with a phone number (value).
+    </p>
+
+    <strong> Steps to use a Dictionary:</strong>
+    <ol>
+        <li>Create a dictionary using curly braces <code>{}</code></li>
+        <li>Use a key to access its value: <code>dict["key"]</code></li>
+        <li>You can add, update, or delete key-value pairs</li>
+    </ol>
+
+    <pre><code>  student = {"name": "Asha", "age": 18}  # Creating a dictionary
+  print(student["name"])                # Access value using key
+  student["age"] = 19                   # Update value
+  student["city"] = "Delhi"             # Add a new key-value pair
+  print(student)</code></pre>
+
+    <p><strong>Tip:</strong> Keys are always unique. You can also use <code>get("key")</code> to avoid errors.</p>
+
+    <hr><br>
+
+    <h4>5. Array</h4>
+    <p>
+        An <strong>array</strong> is like a list but can only hold one type of value, usually numbers. It uses less memory than a list.
+    </p>
+
+    <strong> Steps to use an Array:</strong>
+    <ol>
+        <li>Import the array module: <code>import array</code></li>
+        <li>Create an array using: <code>array.array('typecode', [values])</code></li>
+        <li>You can access items by index, like a list</li>
+    </ol>
+
+    <pre><code>  import array
+  nums = array.array('i', [10, 20, 30])  # 'i' means integers
+  print(nums[0])                         # prints 10
+  nums.append(40)                        # adds a new number
+  print(nums)</code></pre>
+
+    <p><strong>Note:</strong> Typecodes are used to define the type of data (e.g., 'i' for int, 'f' for float).</p>
+
+    <hr><br>
+
+    <h4>Summary</h4>
+    <ul>
+        <li><strong>List:</strong> Ordered, changeable, can have duplicates</li>
+        <li><strong>Tuple:</strong> Ordered, cannot be changed, faster</li>
+        <li><strong>Set:</strong> Unordered, no duplicates, no index</li>
+        <li><strong>Dictionary:</strong> Key-value pairs, fast lookup</li>
+        <li><strong>Array:</strong> Like a list, but only one type (e.g., only numbers)</li>
+    </ul>
+
+    <p>Each data structure has its own purpose. Choose the right one based on your needs!</p>
+</div>
+{% endblock %}

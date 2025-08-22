@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>File Handling in Python</h2>
+    <p>
+        File handling allows Python programs to read, write, and manage files (like text files). It’s useful for storing and retrieving data even after the program ends.
+    </p>
+
+    <hr><br>
+
+    <h4>1. Opening a File</h4>
+    <p>
+        Use the <code>open()</code> function to open a file. You must also specify the mode:
+        <code>"r"</code> (read), <code>"w"</code> (write), <code>"a"</code> (append), or <code>"x"</code> (create).
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>file = open("example.txt", "r")   # Open file in read mode
+print(file.read())               # Read and print file content
+file.close()                     # Always close the file</code></pre>
+
+    <p><strong>Note:</strong> If the file doesn't exist in read mode, Python will throw an error.</p>
+
+    <hr><br>
+
+    <h4>2. Writing to a File</h4>
+    <p>
+        Use <code>"w"</code> mode to write new content (overwrites existing content), or <code>"a"</code> mode to add new content at the end.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>file = open("example.txt", "w")   # Open file in write mode
+file.write("Hello, world!")      # Write to file
+file.close()                     # Close the file</code></pre>
+
+    <p><strong>Warning:</strong> <code>"w"</code> will delete the old content of the file!</p>
+
+    <hr><br>
+
+    <h4>3. Reading Line by Line</h4>
+    <p>
+        You can read each line separately using <code>readline()</code> or a loop with <code>readlines()</code>.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>file = open("example.txt", "r")
+for line in file:
+    print(line.strip())  # strip() removes newline character
+file.close()</code></pre>
+
+    <p><strong>Tip:</strong> This method is useful for reading large files line by line.</p>
+
+    <hr><br>
+
+    <h4>4. Using <code>with</code> Statement</h4>
+    <p>
+        It is recommended to use the <code>with</code> keyword for file handling as it automatically closes the file.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>with open("example.txt", "r") as file:
+    content = file.read()
+    print(content)
+# No need to call file.close()</code></pre>
+
+    <p><strong>Best Practice:</strong> Always use <code>with</code> to handle files safely and cleanly.</p>
+
+    <hr><br>
+
+    <h4>5. File Modes</h4>
+    <ul>
+        <li><code>"r"</code> – Read (default mode)</li>
+        <li><code>"w"</code> – Write (overwrite)</li>
+        <li><code>"a"</code> – Append (add to end)</li>
+        <li><code>"x"</code> – Create a new file (error if file exists)</li>
+        <li><code>"rb"</code>, <code>"wb"</code> – Read/Write in binary mode</li>
+    </ul>
+
+    <hr><br>
+
+    <h4>Summary</h4>
+    <ul>
+        <li><strong>open()</strong> is used to access files</li>
+        <li>Always close files with <code>close()</code> or use <code>with</code></li>
+        <li><code>"r"</code>, <code>"w"</code>, <code>"a"</code>, <code>"x"</code> are the most common modes</li>
+        <li><strong>Use loops</strong> for reading large files line by line</li>
+        <li><strong>Binary files</strong> (like images) need <code>"rb"</code> or <code>"wb"</code> mode</li>
+    </ul>
+
+    <p>File handling is essential when your program needs to store or retrieve data beyond its runtime!</p>
+</div>
+{% endblock %}

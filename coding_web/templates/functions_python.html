@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Functions in Python</h2>
+    <p>
+        Functions help you organize your code and avoid repetition. They are blocks of code that run only when you call them. Let’s learn how to create and use them step by step!
+    </p>
+
+    <hr><br>
+
+    <h4>1. What is a Function?</h4>
+    <p>
+        A <strong>function</strong> is a group of reusable code. You define it once and use it many times, which makes your code clean and short.
+    </p>
+
+    <hr><br>
+
+    <h4>2. Defining a Function</h4>
+    <p>
+        Use the <code>def</code> keyword to define a function, followed by a name, parentheses <code>()</code>, and a colon <code>:</code>. Write the code inside using indentation.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>def greet():
+    print("Hello, world!")</code></pre>
+
+    <p><strong>Note:</strong> This function doesn't run until you call it.</p>
+
+    <hr><br>
+
+    <h4>3. Calling a Function</h4>
+    <p>
+        To use the function, just write its name followed by <code>()</code>.
+    </p>
+
+    <pre><code>greet()  # This will print "Hello, world!"</code></pre>
+
+    <hr><br>
+
+    <h4>4. Function with Parameters</h4>
+    <p>
+        Parameters are like input values. You give them when calling the function.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>def greet(name):
+    print("Hello,", name)
+
+greet("Alice")  # Output: Hello, Alice</code></pre>
+
+    <p><strong>Tip:</strong> You can pass different names each time.</p>
+
+    <hr><br>
+
+    <h4>5. Returning Values</h4>
+    <p>
+        Functions can also return values using the <code>return</code> keyword.
+    </p>
+
+    <strong> Example:</strong>
+    <pre><code>def add(a, b):
+    return a + b
+
+result = add(3, 4)
+print(result)  # Output: 7</code></pre>
+
+    <p><strong>Why return?</strong> So you can use the result later in your program.</p>
+
+    <hr><br>
+
+    <h4>6. Default Parameters</h4>
+    <p>
+        You can set a default value for a parameter. If no value is given, the default is used.
+    </p>
+
+    <pre><code>def greet(name="friend"):
+    print("Hello,", name)
+
+greet()            # Output: Hello, friend
+greet("Priya")     # Output: Hello, Priya</code></pre>
+
+    <hr><br>
+
+    <h4>7. Multiple Parameters</h4>
+    <p>
+        Functions can take more than one parameter, separated by commas.
+    </p>
+
+    <pre><code>def full_name(first, last):
+    print("Full name:", first, last)
+
+full_name("Amit", "Shah")</code></pre>
+
+    <hr><br>
+
+    <h4>8. Summary</h4>
+    <ul>
+        <li><strong>Define</strong> a function using <code>def</code></li>
+        <li><strong>Call</strong> a function using its name + <code>()</code></li>
+        <li><strong>Use Parameters</strong> to send input</li>
+        <li><strong>Return</strong> values using <code>return</code></li>
+        <li><strong>Default Parameters</strong> are optional values</li>
+    </ul>
+
+    <p>Functions help you write smarter and cleaner code. Start using them to save time and effort!</p>
+</div>
+{% endblock %}

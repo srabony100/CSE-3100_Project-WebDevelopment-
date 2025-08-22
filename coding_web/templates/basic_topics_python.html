@@ -1,0 +1,130 @@
+{% extends 'courses.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Basic Topics in Python</h2>
+    <p>Start your Python journey by learning the core basics. Each section below covers a beginner-friendly explanation with examples.</p>
+    <hr>
+
+    <!-- 1. Introduction to Python -->
+    <div class="mb-5">
+        <h4>1. Introduction to Python</h4>
+        <p>
+            Python is a <strong>high-level, general-purpose programming language</strong> known for its <strong>simplicity and readability</strong>. It is widely used in:
+        </p>
+        <ul>
+            <li>Web development</li>
+            <li>Data science and machine learning</li>
+            <li>Automation and scripting</li>
+            <li>Game development and more</li>
+        </ul>
+        <p>Its clean syntax makes it a top choice for beginners and professionals alike.</p>
+    </div>
+    <hr>
+
+    <!-- 2. Installing Python & Running Code -->
+    <div class="mb-5">
+        <h4>2. Installing Python & Running Code</h4>
+        <p>You can download Python from the official site: 
+            <a href="https://www.python.org/downloads/" target="_blank">python.org</a>.
+        </p>
+        <p>Ways to run Python code:</p>
+        <ul>
+            <li>Command Line: <code>python</code> or <code>python3</code></li>
+            <li>Code Editors/IDEs: VS Code, PyCharm, Thonny</li>
+            <li>Online: Google Colab, Replit, Jupyter Notebooks</li>
+        </ul>
+    </div>
+    <hr>
+
+    <!-- 3. Variables and Data Types -->
+    <div class="mb-5">
+        <h4>3. Variables and Data Types</h4>
+        <p>Variables store information. Python detects the data type automatically.</p>
+        <pre><code>x = 10           # Integer
+name = "Alice"    # String
+price = 19.99     # Float
+flag = True       # Boolean</code></pre>
+        <p><strong>Tip:</strong> Use meaningful variable names to make code readable.</p>
+    </div>
+    <hr>
+
+    <!-- 4. Input and Output -->
+    <div class="mb-5">
+        <h4>4. Input and Output</h4>
+        <p>Use <code>input()</code> to take user input, and <code>print()</code> to display output.</p>
+        <pre><code>name = input("Enter your name: ")
+print("Hello", name)</code></pre>
+    </div>
+    <hr>
+
+    <!-- 5. Operators -->
+    <div class="mb-5">
+        <h4>5. Operators</h4>
+        <p>Python supports different types of operators:</p>
+        <ul>
+            <li><strong>Arithmetic:</strong> +, -, *, /, %, ** (power), // (floor division)</li>
+            <li><strong>Relational:</strong> >, <, >=, <=, ==, !=</li>
+            <li><strong>Logical:</strong> and, or, not</li>
+        </ul>
+        <pre><code>a = 5
+b = 3
+print(a + b)                  # 8
+print(a > b and b < 10)       # True</code></pre>
+    </div>
+    <hr>
+
+    <!-- 6. Conditional Statements -->
+    <div class="mb-5">
+        <h4>6. Conditional Statements (if, elif, else)</h4>
+        <p>Control the flow of your program using conditions:</p>
+        <pre><code>num = 7
+if num > 0:
+    print("Positive")
+elif num == 0:
+    print("Zero")
+else:
+    print("Negative")</code></pre>
+        <p><strong>Tip:</strong> Python uses indentation instead of curly braces.</p>
+    </div>
+    <hr>
+
+    <!-- 7. Loops -->
+    <div class="mb-5">
+        <h4>7. Loops (for, while)</h4>
+        <p><strong>for loop:</strong> Used when you know how many times to repeat</p>
+        <pre><code>for i in range(5):
+    print(i)</code></pre>
+        <p><strong>while loop:</strong> Repeats as long as a condition is true</p>
+        <pre><code>i = 0
+while i < 5:
+    print(i)
+    i += 1</code></pre>
+    </div>
+    <hr>
+
+    <!-- 8. break, continue and pass -->
+    <div class="mb-5">
+        <h4>8. break, continue and pass</h4>
+        <ul>
+            <li><strong>break</strong>: Exits the loop immediately</li>
+            <li><strong>continue</strong>: Skips to the next iteration</li>
+            <li><strong>pass</strong>: Does nothing (acts as a placeholder)</li>
+        </ul>
+        <pre><code>for i in range(5):
+    if i == 3:
+        continue
+    print(i)</code></pre>
+    </div>
+
+    <hr>
+    <h4> Summary</h4>
+    <ul>
+        <li>Python is simple and powerful, great for beginners.</li>
+        <li>Start with variables, operators, and control flow.</li>
+        <li>Practice using input/output and loops to build logic.</li>
+    </ul>
+    <p>Once you master these basics, you're ready to dive into functions, lists, and OOP!</p>
+</div>
+
+{% endblock %}

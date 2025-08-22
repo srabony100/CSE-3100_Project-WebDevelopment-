@@ -1,0 +1,20 @@
+{% extends 'courses.html' %}
+{% block content %}
+
+
+<h1 class="mt-4 mb-4"><i>Contents of Python</i></h1>
+
+<div class="list-group">
+    <a href="{% url 'basic_topics_python' %}" target="_blank" class="list-group-item list-group-item-action">Basic Topics</a>
+    <a href="{% url 'data_structure_python' %}" target="_blank" class="list-group-item list-group-item-action">Data Structures</a>
+    <a href="{% url 'functions_python' %}" target="_blank" class="list-group-item list-group-item-action">Functions</a>
+    <a href="{% url 'modules_packages_python' %}" target="_blank" class="list-group-item list-group-item-action">Modules & Packages</a>
+    <a href="{% url 'file_handling_python' %}" target="_blank" class="list-group-item list-group-item-action">File Handling</a>
+    <a href="{% url 'oop_python' %}" target="_blank" class="list-group-item list-group-item-action">Object-Oriented Programming (OOP)</a>
+    <a href="{% url 'advanced_topics_python' %}" target="_blank" class="list-group-item list-group-item-action">Advanced Topics</a>
+    <a href="{% url 'quiz_python' %}" target="_blank" class="list-group-item list-group-item-action">Python Quiz</a>
+
+  </div>
+
+
+{% endblock %}

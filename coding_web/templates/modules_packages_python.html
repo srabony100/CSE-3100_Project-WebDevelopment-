@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Modules & Packages</h2>
+    <p>
+        In Python, <strong>modules</strong> and <strong>packages</strong> help us organize our code so it’s easier to manage and reuse.
+        Let’s understand both with simple steps and examples.
+    </p>
+
+    <hr><br>
+
+    <h4>1. Module</h4>
+    <p>
+        A <strong>module</strong> is a Python file (.py) that contains functions, variables, or classes which you can use in other programs.
+    </p>
+
+    <strong> Steps to use a Module:</strong>
+    <ol>
+        <li>Create a file with a <code>.py</code> extension (e.g., <code>my_module.py</code>)</li>
+        <li>Write some functions or variables inside it</li>
+        <li>Use <code>import</code> to include the module in another file</li>
+    </ol>
+
+    <pre><code># my_module.py
+def greet(name):
+    return f"Hello, {name}!"
+
+# main.py
+import my_module
+print(my_module.greet("Asha"))  # Output: Hello, Asha!
+</code></pre>
+
+    <p><strong>Tip:</strong> You can also import only one function: <code>from my_module import greet</code></p>
+
+    <hr><br>
+
+    <h4>2. Built-in Modules</h4>
+    <p>
+        Python has many built-in modules like <code>math</code>, <code>random</code>, and <code>datetime</code> that are ready to use.
+    </p>
+
+    <pre><code>import math
+print(math.sqrt(16))       # Output: 4.0
+
+import random
+print(random.randint(1, 10))  # Random number between 1 and 10
+</code></pre>
+
+    <p><strong>Note:</strong> You don’t need to install built-in modules — they come with Python.</p>
+
+    <hr><br>
+
+    <h4>3. Package</h4>
+    <p>
+        A <strong>package</strong> is a folder that contains multiple modules. It also has a special file called <code>__init__.py</code> to mark it as a package.
+    </p>
+
+    <strong> Steps to create a Package:</strong>
+    <ol>
+        <li>Create a folder (e.g., <code>my_package</code>)</li>
+        <li>Add a file named <code>__init__.py</code> inside the folder (can be empty)</li>
+        <li>Add one or more module files (e.g., <code>math_ops.py</code>)</li>
+        <li>Import from the package using <code>import package.module</code></li>
+    </ol>
+
+    <pre><code># Folder structure:
+# my_package/
+# ├── __init__.py
+# └── math_ops.py
+
+# math_ops.py
+def add(a, b):
+    return a + b
+
+# main.py
+from my_package import math_ops
+print(math_ops.add(5, 3))  # Output: 8
+</code></pre>
+
+    <p><strong>Tip:</strong> You can organize large projects by grouping related modules into packages.</p>
+
+    <hr><br>
+
+    <h4>4. Installing External Packages</h4>
+    <p>
+        You can use third-party packages using <code>pip</code>, Python’s package manager.
+    </p>
+
+    <pre><code># Installing a package
+pip install requests
+
+# Using the package
+import requests
+response = requests.get("https://example.com")
+print(response.status_code)</code></pre>
+
+    <p><strong>Note:</strong> Use <code>pip list</code> to see installed packages.</p>
+
+    <hr><br>
+
+    <h4>Summary</h4>
+    <ul>
+        <li><strong>Module:</strong> A single .py file with reusable code</li>
+        <li><strong>Built-in Modules:</strong> Modules that come with Python</li>
+        <li><strong>Package:</strong> A folder containing modules and an <code>__init__.py</code> file</li>
+        <li><strong>pip:</strong> Used to install external Python packages</li>
+    </ul>
+
+    <p>Modules and packages help keep your code clean, organized, and reusable across projects.</p>
+</div>
+{% endblock %}

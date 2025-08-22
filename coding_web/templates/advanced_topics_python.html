@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Advanced Topics in Python</h2>
+    <p>Dive deeper into Python with advanced concepts like decorators, generators, error handling, lambda functions, and more. These features help you write cleaner and more efficient code.</p>
+    <hr>
+
+    <!-- 1. Lambda Functions -->
+    <div class="mb-5">
+        <h4>1. Lambda Functions</h4>
+        <p>Lambda functions are small anonymous functions. They are used when a short function is needed for a short period of time.</p>
+        <pre><code>square = lambda x: x ** 2
+print(square(5))  # Output: 25</code></pre>
+        <p><strong>Syntax:</strong> <code>lambda arguments: expression</code></p>
+    </div>
+    <hr>
+
+    <!-- 2. Map, Filter & Reduce -->
+    <div class="mb-5">
+        <h4>2. Map, Filter and Reduce</h4>
+        <p><strong>map():</strong> Applies a function to all items in an iterable.</p>
+        <pre><code>nums = [1, 2, 3, 4]
+squares = list(map(lambda x: x**2, nums))
+print(squares)  # [1, 4, 9, 16]</code></pre>
+
+        <p><strong>filter():</strong> Filters elements using a function that returns True or False.</p>
+        <pre><code>even = list(filter(lambda x: x % 2 == 0, nums))
+print(even)  # [2, 4]</code></pre>
+
+        <p><strong>reduce():</strong> Reduces iterable to a single value (needs <code>functools</code> module).</p>
+        <pre><code>from functools import reduce
+sum_all = reduce(lambda x, y: x + y, nums)
+print(sum_all)  # 10</code></pre>
+    </div>
+    <hr>
+
+    <!-- 3. Decorators -->
+    <div class="mb-5">
+        <h4>3. Decorators</h4>
+        <p>Decorators are functions that modify the behavior of other functions.</p>
+        <pre><code>def decorator_func(func):
+    def wrapper():
+        print("Before function call")
+        func()
+        print("After function call")
+    return wrapper
+
+@decorator_func
+def greet():
+    print("Hello!")
+
+greet()</code></pre>
+        <p>Output:</p>
+        <pre><code>Before function call
+Hello!
+After function call</code></pre>
+    </div>
+    <hr>
+
+    <!-- 4. Generators -->
+    <div class="mb-5">
+        <h4>4. Generators</h4>
+        <p>Generators are used to create iterators with a <code>yield</code> statement instead of <code>return</code>.</p>
+        <pre><code>def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+for num in countdown(5):
+    print(num)</code></pre>
+        <p><strong>Note:</strong> Generators save memory because values are generated one at a time.</p>
+    </div>
+    <hr>
+
+    <!-- 5. Error Handling -->
+    <div class="mb-5">
+        <h4>5. Error Handling</h4>
+        <p>Handle runtime errors gracefully using <code>try</code>, <code>except</code>, <code>finally</code>, and <code>else</code> blocks.</p>
+        <pre><code>try:
+    x = int(input("Enter a number: "))
+    result = 10 / x
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+except ValueError:
+    print("Invalid input!")
+else:
+    print("Result is", result)
+finally:
+    print("Program ended.")</code></pre>
+    </div>
+    <hr>
+
+    <!-- 6. List Comprehension -->
+    <div class="mb-5">
+        <h4>6. List Comprehension</h4>
+        <p>A concise way to create lists.</p>
+        <pre><code>squares = [x ** 2 for x in range(6)]
+print(squares)  # [0, 1, 4, 9, 16, 25]</code></pre>
+        <p>It can also include conditions:</p>
+        <pre><code>even_squares = [x ** 2 for x in range(6) if x % 2 == 0]
+print(even_squares)  # [0, 4, 16]</code></pre>
+    </div>
+
+    <hr>
+    <h4> Summary</h4>
+    <ul>
+        <li>Lambda and list comprehensions make code concise.</li>
+        <li>Decorators and generators help with advanced structure and memory efficiency.</li>
+        <li>Handle exceptions to make your code robust and error-proof.</li>
+    </ul>
+    <p>With these tools, you can now write more powerful and Pythonic code!</p>
+</div>
+{% endblock %}
